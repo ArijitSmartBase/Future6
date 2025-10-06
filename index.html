@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Future Industries - Global Branch Management Portal</title>
+    <meta name="description" content="Official Global Branch Management System of AJ Future Industries, led by CEO Arijit Mahata and Chairman Subhajit Murmu">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- CSS will be added here -->
+    <style>
+/* AJ Future Industries - Global Branch Management Portal CSS */
+:root {
+    --primary-blue: #00d4ff;
+    --secondary-blue: #0099cc;
+    --dark-blue: #001122;
+    --neon-cyan: #00ffff;
+    --neon-purple: #8a2be2;
+    --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+    --gradient-dark: linear-gradient(135deg, #001122 0%, #002244 100%);
+    --gradient-neon: linear-gradient(45deg, #00ffff, #8a2be2, #ff1493);
+    --font-primary: 'Orbitron', monospace;
+    --font-secondary: 'Poppins', sans-serif;
+    --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.3);
+    --shadow-neon: 0 0 30px rgba(0, 255, 255, 0.5);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-secondary); background: var(--gradient-dark); color: #ffffff; overflow-x: hidden; line-height: 1.6; }
+
+.animated-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+.bg-particle { position: absolute; background: var(--primary-blue); border-radius: 50%; opacity: 0.1; animation: float 6s ease-in-out infinite; }
+.bg-particle:nth-child(1) { width: 80px; height: 80px; top: 20%; left: 10%; animation-delay: 0s; }
+.bg-particle:nth-child(2) { width: 120px; height: 120px; top: 60%; right: 10%; animation-delay: 2s; }
+.bg-particle:nth-child(3) { width: 60px; height: 60px; bottom: 30%; left: 70%; animation-delay: 4s; }
+.bg-particle:nth-child(4) { width: 100px; height: 100px; top: 80%; left: 20%; animation-delay: 1s; }
+.bg-particle:nth-child(5) { width: 90px; height: 90px; top: 10%; right: 30%; animation-delay: 3s; }
+
+@keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 33% { transform: translateY(-20px) rotate(120deg); } 66% { transform: translateY(20px) rotate(240deg); } }
+
+.navbar { position: fixed; top: 0; width: 100%; background: rgba(0, 17, 34, 0.95); backdrop-filter: blur(10px); z-index: 1000; padding: 1rem 0; transition: var(--transition); }
+.nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
+.nav-logo { display: flex; align-items: center; gap: 1rem; }
+.logo-text { font-family: var(--font-primary); font-size: 1.5rem; font-weight: 700; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.nav-menu { display: flex; list-style: none; gap: 2rem; }
+.nav-link { color: #ffffff; text-decoration: none; font-weight: 500; transition: var(--transition); position: relative; }
+.nav-link:hover { color: var(--primary-blue); text-shadow: var(--shadow-glow); }
+.nav-link::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--gradient-primary); transition: var(--transition); }
+.nav-link:hover::after { width: 100%; }
+.hamburger { display: none; flex-direction: column; cursor: pointer; }
+.hamburger span { width: 25px; height: 3px; background: var(--primary-blue); margin: 3px 0; transition: var(--transition); }
+
+.hero-section { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; padding: 2rem; overflow: hidden; }
+.hero-content { text-align: center; z-index: 2; max-width: 800px; }
+.hero-logo { position: relative; margin-bottom: 2rem; }
+.logo-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 200px; background: radial-gradient(circle, var(--primary-blue) 0%, transparent 70%); opacity: 0.3; animation: pulse 3s ease-in-out infinite; }
+.hero-title { font-family: var(--font-primary); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; margin-bottom: 1rem; line-height: 1.2; }
+.title-line-1 { display: block; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.title-line-2 { display: block; background: var(--gradient-neon); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: neon-glow 2s ease-in-out infinite alternate; }
+.hero-subtitle { font-size: 1.5rem; margin-bottom: 1rem; color: #cccccc; }
+.highlight { color: var(--primary-blue); font-weight: 600; text-shadow: var(--shadow-glow); }
+.hero-description { font-size: 1.2rem; margin-bottom: 2rem; color: #aaaaaa; }
+.cta-button { background: var(--gradient-primary); border: none; padding: 1rem 2rem; font-size: 1.1rem; font-weight: 600; color: #ffffff; border-radius: 50px; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: var(--shadow-glow); }
+.cta-button:hover { transform: translateY(-3px); box-shadow: var(--shadow-neon); }
+#hero-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.section-title { font-family: var(--font-primary); font-size: clamp(2rem, 4vw, 3rem); text-align: center; margin-bottom: 1rem; }
+.title-glow { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-shadow: var(--shadow-glow); }
+.neon-title { animation: neon-glow 2s ease-in-out infinite alternate; }
+.section-subtitle { text-align: center; font-size: 1.2rem; color: #cccccc; margin-bottom: 3rem; }
+
+.leadership-section { padding: 6rem 0; background: rgba(0, 17, 34, 0.5); }
+.leadership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 3rem; margin-bottom: 3rem; }
+.leader-card { background: rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 2rem; backdrop-filter: blur(10px); border: 1px solid rgba(0, 212, 255, 0.2); transition: var(--transition); position: relative; overflow: hidden; }
+.leader-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent); transition: var(--transition); }
+.leader-card:hover::before { left: 100%; }
+.leader-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-neon); }
+.leader-avatar { position: relative; width: 120px; height: 120px; margin: 0 auto 1.5rem; }
+.avatar-glow { position: absolute; top: -10px; left: -10px; right: -10px; bottom: -10px; border-radius: 50%; animation: pulse 3s ease-in-out infinite; }
+.ceo-glow { background: radial-gradient(circle, var(--primary-blue) 0%, transparent 70%); }
+.chairman-glow { background: radial-gradient(circle, var(--neon-purple) 0%, transparent 70%); }
+.avatar-img { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--primary-blue); position: relative; z-index: 2; }
+.ceo-avatar, .chairman-avatar { background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white; }
+.avatar-ring { position: absolute; top: -5px; left: -5px; right: -5px; bottom: -5px; border: 2px solid var(--primary-blue); border-radius: 50%; opacity: 0.5; animation: rotate 10s linear infinite; }
+.leader-name { font-family: var(--font-primary); font-size: 1.8rem; font-weight: 700; text-align: center; margin-bottom: 0.5rem; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.leader-title { text-align: center; color: var(--primary-blue); font-weight: 600; margin-bottom: 1rem; }
+.leader-description { text-align: center; line-height: 1.6; margin-bottom: 1.5rem; color: #cccccc; }
+.leader-stats { display: flex; justify-content: space-around; margin-top: 1.5rem; }
+.stat { text-align: center; }
+.stat-number { display: block; font-family: var(--font-primary); font-size: 2rem; font-weight: 700; color: var(--primary-blue); }
+.stat-label { font-size: 0.9rem; color: #aaaaaa; }
+
+.quote-section { text-align: center; padding: 3rem 0; }
+.quote-container { max-width: 800px; margin: 0 auto; position: relative; }
+.quote-mark { font-size: 4rem; color: var(--primary-blue); opacity: 0.3; position: absolute; top: -20px; left: -20px; }
+.quote-text { font-size: 1.5rem; font-style: italic; line-height: 1.6; margin-bottom: 1rem; color: #ffffff; }
+.quote-author { color: var(--primary-blue); font-weight: 600; }
+
+.branches-section { padding: 6rem 0; background: rgba(0, 34, 68, 0.3); }
+.branches-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; }
+.branch-card { background: rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 2rem; backdrop-filter: blur(10px); border: 1px solid rgba(0, 212, 255, 0.2); transition: var(--transition); position: relative; overflow: hidden; }
+.branch-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: var(--shadow-neon); }
+.branch-header { text-align: center; margin-bottom: 1.5rem; }
+.branch-icon { width: 80px; height: 80px; margin: 0 auto 1rem; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #ffffff; box-shadow: var(--shadow-glow); }
+.branch-name { font-family: var(--font-primary); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--primary-blue); }
+.branch-subtitle { color: #cccccc; font-weight: 500; }
+.branch-description { line-height: 1.6; margin-bottom: 1.5rem; color: #aaaaaa; }
+.progress-bar { background: rgba(255, 255, 255, 0.1); border-radius: 10px; height: 8px; margin-bottom: 1rem; position: relative; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--gradient-primary); border-radius: 10px; transition: width 2s ease-in-out; position: relative; }
+.progress-fill::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent); animation: shimmer 2s infinite; }
+.progress-text { font-size: 0.9rem; color: var(--primary-blue); font-weight: 600; }
+.branch-features { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.feature-tag { background: rgba(0, 212, 255, 0.2); color: var(--primary-blue); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500; border: 1px solid rgba(0, 212, 255, 0.3); }
+.branch-link { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--gradient-primary); color: #ffffff; text-decoration: none; padding: 0.8rem 1.5rem; border-radius: 25px; font-weight: 600; transition: var(--transition); box-shadow: var(--shadow-glow); }
+.branch-link:hover { transform: translateY(-2px); box-shadow: var(--shadow-neon); }
+
+@keyframes pulse { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.05); } }
+@keyframes neon-glow { 0% { text-shadow: 0 0 5px var(--primary-blue), 0 0 10px var(--primary-blue); } 100% { text-shadow: 0 0 10px var(--primary-blue), 0 0 20px var(--primary-blue), 0 0 30px var(--primary-blue); } }
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes shimmer { 0% { left: -100%; } 100% { left: 100%; } }
+
+.stories-section { padding: 6rem 0; background: rgba(0, 17, 34, 0.7); }
+.timeline { position: relative; max-width: 1000px; margin: 0 auto; }
+.timeline::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 4px; height: 100%; background: var(--gradient-primary); border-radius: 2px; }
+.timeline-item { position: relative; margin: 3rem 0; display: flex; align-items: center; }
+.timeline-item-reverse { flex-direction: row-reverse; }
+.timeline-marker { position: absolute; left: 50%; transform: translateX(-50%); width: 60px; height: 60px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #ffffff; box-shadow: var(--shadow-glow); z-index: 2; }
+.timeline-content { width: 45%; background: rgba(255, 255, 255, 0.05); padding: 2rem; border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(0, 212, 255, 0.2); position: relative; }
+.timeline-item-reverse .timeline-content { margin-left: auto; }
+.timeline-date { color: var(--primary-blue); font-weight: 700; font-size: 1.2rem; margin-bottom: 0.5rem; }
+.timeline-title { font-family: var(--font-primary); font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: #ffffff; }
+.timeline-description { line-height: 1.6; margin-bottom: 1rem; color: #cccccc; }
+.timeline-quote { font-style: italic; color: var(--primary-blue); border-left: 3px solid var(--primary-blue); padding-left: 1rem; margin-top: 1rem; }
+
+.vision-section { padding: 6rem 0; background: rgba(0, 34, 68, 0.5); position: relative; overflow: hidden; }
+.vision-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at center, rgba(0, 212, 255, 0.1) 0%, transparent 70%); animation: pulse 4s ease-in-out infinite; }
+.vision-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+.vision-card { background: rgba(255, 255, 255, 0.05); padding: 2rem; border-radius: 20px; text-align: center; backdrop-filter: blur(10px); border: 1px solid rgba(0, 212, 255, 0.2); transition: var(--transition); position: relative; overflow: hidden; transform-style: preserve-3d; }
+.vision-card:hover { transform: rotateY(10deg) rotateX(10deg) translateZ(20px); box-shadow: var(--shadow-neon); }
+.vision-icon { width: 80px; height: 80px; margin: 0 auto 1.5rem; background: var(--gradient-neon); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #ffffff; animation: rotate 10s linear infinite; }
+.vision-title { font-family: var(--font-primary); font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.vision-description { line-height: 1.6; color: #cccccc; }
+.vision-statement { text-align: center; max-width: 800px; margin: 0 auto; }
+.statement-container { background: rgba(255, 255, 255, 0.05); padding: 3rem; border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(0, 212, 255, 0.2); }
+.statement-title { font-family: var(--font-primary); font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--primary-blue); }
+.statement-text { font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem; color: #ffffff; }
+.statement-signature { color: var(--primary-blue); font-weight: 600; font-style: italic; }
+
+.contact-section { padding: 6rem 0; background: rgba(0, 17, 34, 0.8); }
+.contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.contact-form-container { background: rgba(255, 255, 255, 0.05); padding: 2.5rem; border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(0, 212, 255, 0.2); }
+.contact-form { display: flex; flex-direction: column; gap: 1.5rem; }
+.form-group { position: relative; }
+.form-group input, .form-group textarea { width: 100%; padding: 1rem 0; background: transparent; border: none; border-bottom: 2px solid rgba(255, 255, 255, 0.2); color: #ffffff; font-size: 1rem; transition: var(--transition); resize: vertical; }
+.form-group input:focus, .form-group textarea:focus { outline: none; border-bottom-color: var(--primary-blue); }
+.form-group label { position: absolute; top: 1rem; left: 0; color: #aaaaaa; transition: var(--transition); pointer-events: none; }
+.form-group input:focus + label, .form-group input:valid + label, .form-group textarea:focus + label, .form-group textarea:valid + label { top: -0.5rem; font-size: 0.8rem; color: var(--primary-blue); }
+.form-bar { position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--gradient-primary); transition: var(--transition); }
+.form-group input:focus ~ .form-bar, .form-group textarea:focus ~ .form-bar { width: 100%; }
+.submit-btn { background: var(--gradient-primary); border: none; padding: 1rem 2rem; color: #ffffff; font-size: 1.1rem; font-weight: 600; border-radius: 50px; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: var(--shadow-glow); }
+.submit-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-neon); }
+.contact-info { background: rgba(255, 255, 255, 0.05); padding: 2.5rem; border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(0, 212, 255, 0.2); }
+.info-card h3 { font-family: var(--font-primary); font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem; color: var(--primary-blue); }
+.info-card p { line-height: 1.6; margin-bottom: 2rem; color: #cccccc; }
+.contact-details { margin-bottom: 2rem; }
+.contact-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; color: #ffffff; }
+.contact-item i { color: var(--primary-blue); width: 20px; }
+.social-links { display: flex; gap: 1rem; }
+.social-link { width: 50px; height: 50px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #ffffff; text-decoration: none; font-size: 1.2rem; transition: var(--transition); box-shadow: var(--shadow-glow); }
+.social-link:hover { transform: translateY(-3px) scale(1.1); box-shadow: var(--shadow-neon); }
+.social-link.instagram:hover { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.social-link.linkedin:hover { background: #0077b5; }
+.social-link.youtube:hover { background: #ff0000; }
+.social-link.reddit:hover { background: #ff4500; }
+
+.footer { background: var(--gradient-dark); padding: 3rem 0 1rem; position: relative; overflow: hidden; }
+.footer-content { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.footer-logo { display: flex; align-items: center; gap: 1rem; }
+.footer-logo-text { font-family: var(--font-primary); font-size: 1.5rem; font-weight: 700; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.footer-text { text-align: right; color: #cccccc; }
+.footer-text .highlight { color: var(--primary-blue); font-weight: 600; }
+
+@media (max-width: 768px) {
+    .nav-menu { position: fixed; top: 70px; left: -100%; width: 100%; height: calc(100vh - 70px); background: rgba(0, 17, 34, 0.95); flex-direction: column; justify-content: center; align-items: center; transition: var(--transition); }
+    .nav-menu.active { left: 0; }
+    .hamburger { display: flex; }
+    .leadership-grid { grid-template-columns: 1fr; }
+    .branches-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.5rem; }
+    .container { padding: 0 1rem; }
+    .timeline::before { left: 20px; }
+    .timeline-marker { left: 20px; }
+    .timeline-content { width: calc(100% - 80px); margin-left: 80px; }
+    .timeline-item-reverse .timeline-content { margin-left: 80px; }
+    .contact-content { grid-template-columns: 1fr; }
+    .footer-content { flex-direction: column; gap: 1rem; text-align: center; }
+    .footer-text { text-align: center; }
+    .vision-card:hover { transform: translateY(-10px); }
+}
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+        <div class="bg-particle"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">AJ Future Industries</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#leadership" class="nav-link">Leadership</a></li>
+                <li><a href="#branches" class="nav-link">Branches</a></li>
+                <li><a href="#stories" class="nav-link">Stories</a></li>
+                <li><a href="#vision" class="nav-link">Vision</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <div class="hero-logo">
+                <div class="logo-glow"></div>
+                <h1 class="hero-title">
+                    <span class="title-line-1">AJ Future Industries</span>
+                    <span class="title-line-2">Global Branch Management</span>
+                </h1>
+            </div>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="300">
+                Led by <span class="highlight">CEO Arijit Mahata</span> & <span class="highlight">Chairman Subhajit Murmu</span>
+            </p>
+            <div class="hero-description" data-aos="fade-up" data-aos-delay="500">
+                <p>Connecting innovation across all branches of our global digital ecosystem</p>
+            </div>
+            <button class="cta-button" data-aos="fade-up" data-aos-delay="700" onclick="scrollToSection('branches')">
+                <span>Explore Branches</span>
+                <i class="fas fa-rocket"></i>
+            </button>
+        </div>
+        <div class="hero-visual">
+            <canvas id="hero-canvas"></canvas>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section id="leadership" class="leadership-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span class="title-glow">Leadership Excellence</span>
+            </h2>
+            
+            <div class="leadership-grid">
+                <!-- CEO Profile -->
+                <div class="leader-card ceo-card" data-aos="fade-right" data-aos-delay="200">
+                    <div class="leader-avatar">
+                        <div class="avatar-glow ceo-glow"></div>
+                        <div class="avatar-img ceo-avatar"></div>
+                        <div class="avatar-ring"></div>
+                    </div>
+                    <div class="leader-info">
+                        <h3 class="leader-name">Arijit Mahata</h3>
+                        <p class="leader-title">Chief Executive Officer</p>
+                        <p class="leader-description">
+                            Visionary leader, innovator, and AI researcher driving the future of digital transformation. 
+                            Leading AJ Future Industries with cutting-edge technology and revolutionary solutions.
+                        </p>
+                        <div class="leader-stats">
+                            <div class="stat">
+                                <span class="stat-number">10+</span>
+                                <span class="stat-label">Years Experience</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">50+</span>
+                                <span class="stat-label">Projects Led</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chairman Profile -->
+                <div class="leader-card chairman-card" data-aos="fade-left" data-aos-delay="400">
+                    <div class="leader-avatar">
+                        <div class="avatar-glow chairman-glow"></div>
+                        <div class="avatar-img chairman-avatar"></div>
+                        <div class="avatar-ring"></div>
+                    </div>
+                    <div class="leader-info">
+                        <h3 class="leader-name">Subhajit Murmu</h3>
+                        <p class="leader-title">Chairman</p>
+                        <p class="leader-description">
+                            Strategic mind and growth architect orchestrating global expansion. 
+                            Transforming visions into reality through innovative business strategies and leadership excellence.
+                        </p>
+                        <div class="leader-stats">
+                            <div class="stat">
+                                <span class="stat-number">15+</span>
+                                <span class="stat-label">Years Experience</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">100+</span>
+                                <span class="stat-label">Strategic Decisions</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inspirational Quote -->
+            <div class="quote-section" data-aos="fade-up" data-aos-delay="600">
+                <div class="quote-container">
+                    <div class="quote-mark">"</div>
+                    <p class="quote-text" id="typing-quote">
+                        The future belongs to those who innovate it — AJ Future Industries
+                    </p>
+                    <div class="quote-author">— CEO Arijit Mahata & Chairman Subhajit Murmu</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Branch Management Section -->
+    <section id="branches" class="branches-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span class="title-glow">Global Branch Network</span>
+            </h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Explore our interconnected ecosystem of innovation and technology
+            </p>
+
+            <div class="branches-grid">
+                <!-- Future1 Branch -->
+                <div class="branch-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="branch-header">
+                        <div class="branch-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="branch-name">Future1</h3>
+                        <p class="branch-subtitle">Research & AI Division</p>
+                    </div>
+                    <div class="branch-content">
+                        <p class="branch-description">
+                            Advanced AI research and development hub focusing on machine learning, 
+                            neural networks, and artificial intelligence solutions.
+                        </p>
+                        <div class="branch-stats">
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="95"></div>
+                                <span class="progress-text">Innovation: 95%</span>
+                            </div>
+                        </div>
+                        <div class="branch-features">
+                            <span class="feature-tag">AI Research</span>
+                            <span class="feature-tag">Machine Learning</span>
+                            <span class="feature-tag">Neural Networks</span>
+                        </div>
+                    </div>
+                    <div class="branch-footer">
+                        <a href="https://arijitsmartbase.github.io/Future1/" target="_blank" class="branch-link">
+                            <span>Explore Future1</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Future2 Branch -->
+                <div class="branch-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="branch-header">
+                        <div class="branch-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 class="branch-name">Future2</h3>
+                        <p class="branch-subtitle">Tech Innovation Hub</p>
+                    </div>
+                    <div class="branch-content">
+                        <p class="branch-description">
+                            Cutting-edge technology innovation center developing next-generation 
+                            solutions and breakthrough technologies.
+                        </p>
+                        <div class="branch-stats">
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="92"></div>
+                                <span class="progress-text">Growth: 92%</span>
+                            </div>
+                        </div>
+                        <div class="branch-features">
+                            <span class="feature-tag">Innovation</span>
+                            <span class="feature-tag">R&D</span>
+                            <span class="feature-tag">Tech Solutions</span>
+                        </div>
+                    </div>
+                    <div class="branch-footer">
+                        <a href="https://arijitsmartbase.github.io/Future2/" target="_blank" class="branch-link">
+                            <span>Explore Future2</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Future3 Branch -->
+                <div class="branch-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="branch-header">
+                        <div class="branch-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="branch-name">Future3</h3>
+                        <p class="branch-subtitle">Software Development Unit</p>
+                    </div>
+                    <div class="branch-content">
+                        <p class="branch-description">
+                            Elite software development division creating robust applications, 
+                            platforms, and digital solutions for global markets.
+                        </p>
+                        <div class="branch-stats">
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="88"></div>
+                                <span class="progress-text">Active Projects: 88%</span>
+                            </div>
+                        </div>
+                        <div class="branch-features">
+                            <span class="feature-tag">Full-Stack Dev</span>
+                            <span class="feature-tag">Mobile Apps</span>
+                            <span class="feature-tag">Web Platforms</span>
+                        </div>
+                    </div>
+                    <div class="branch-footer">
+                        <a href="https://arijitsmartbase.github.io/Future3/" target="_blank" class="branch-link">
+                            <span>Explore Future3</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Future4 Branch -->
+                <div class="branch-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="branch-header">
+                        <div class="branch-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3 class="branch-name">Future4</h3>
+                        <p class="branch-subtitle">Processor & Hardware Wing</p>
+                    </div>
+                    <div class="branch-content">
+                        <p class="branch-description">
+                            Advanced hardware engineering and processor development division 
+                            creating next-generation computing solutions.
+                        </p>
+                        <div class="branch-stats">
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="90"></div>
+                                <span class="progress-text">Development: 90%</span>
+                            </div>
+                        </div>
+                        <div class="branch-features">
+                            <span class="feature-tag">Hardware Design</span>
+                            <span class="feature-tag">Processors</span>
+                            <span class="feature-tag">IoT Devices</span>
+                        </div>
+                    </div>
+                    <div class="branch-footer">
+                        <a href="https://arijitsmartbase.github.io/Future4/" target="_blank" class="branch-link">
+                            <span>Explore Future4</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Future5 Branch -->
+                <div class="branch-card" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="branch-header">
+                        <div class="branch-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3 class="branch-name">Future5</h3>
+                        <p class="branch-subtitle">Global Expansion & Marketing</p>
+                    </div>
+                    <div class="branch-content">
+                        <p class="branch-description">
+                            Strategic global expansion and marketing division driving worldwide 
+                            growth and brand recognition across international markets.
+                        </p>
+                        <div class="branch-stats">
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="94"></div>
+                                <span class="progress-text">Global Reach: 94%</span>
+                            </div>
+                        </div>
+                        <div class="branch-features">
+                            <span class="feature-tag">Global Strategy</span>
+                            <span class="feature-tag">Marketing</span>
+                            <span class="feature-tag">Brand Growth</span>
+                        </div>
+                    </div>
+                    <div class="branch-footer">
+                        <a href="https://arijitsmartbase.github.io/Future5/" target="_blank" class="branch-link">
+                            <span>Explore Future5</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stories Timeline Section -->
+    <section id="stories" class="stories-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span class="title-glow">Our Journey</span>
+            </h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                The inspiring story of innovation, leadership, and global transformation
+            </p>
+
+            <div class="timeline">
+                <!-- Story 1 -->
+                <div class="timeline-item" data-aos="fade-right" data-aos-delay="100">
+                    <div class="timeline-marker">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2020</div>
+                        <h3 class="timeline-title">The Rise of AJ Future Industries</h3>
+                        <p class="timeline-description">
+                            From a visionary idea to reality, CEO Arijit Mahata and Chairman Subhajit Murmu 
+                            founded AJ Future Industries with a mission to revolutionize the digital landscape. 
+                            What started as a dream became the foundation of a global technology empire.
+                        </p>
+                        <div class="timeline-quote">
+                            "Every great journey begins with a single step towards the impossible."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 2 -->
+                <div class="timeline-item timeline-item-reverse" data-aos="fade-left" data-aos-delay="300">
+                    <div class="timeline-marker">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2022</div>
+                        <h3 class="timeline-title">The Vision of Light-Speed Innovation</h3>
+                        <p class="timeline-description">
+                            Breaking barriers in AI research and development, our team achieved breakthrough 
+                            innovations that set new industry standards. The launch of our five specialized 
+                            branches marked a new era of technological advancement and global expansion.
+                        </p>
+                        <div class="timeline-quote">
+                            "Innovation is not just about technology; it's about transforming lives."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 3 -->
+                <div class="timeline-item" data-aos="fade-right" data-aos-delay="500">
+                    <div class="timeline-marker">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025</div>
+                        <h3 class="timeline-title">A Journey from Imagination to Global Leadership</h3>
+                        <p class="timeline-description">
+                            Today, AJ Future Industries stands as a testament to visionary leadership and 
+                            relentless innovation. With five thriving branches and a global presence, 
+                            we continue to shape the future of technology and digital transformation.
+                        </p>
+                        <div class="timeline-quote">
+                            "The future is not something we enter, but something we create."
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Power Section -->
+    <section id="vision" class="vision-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span class="title-glow neon-title">Power of CEO & Chairman</span>
+            </h2>
+
+            <div class="vision-grid">
+                <div class="vision-card" data-aos="flip-left" data-aos-delay="100">
+                    <div class="vision-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="vision-title">Innovation</h3>
+                    <p class="vision-description">
+                        Pioneering breakthrough technologies that reshape industries and create new possibilities
+                    </p>
+                </div>
+
+                <div class="vision-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="vision-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="vision-title">Leadership</h3>
+                    <p class="vision-description">
+                        Inspiring teams and driving organizational excellence through visionary guidance
+                    </p>
+                </div>
+
+                <div class="vision-card" data-aos="flip-left" data-aos-delay="300">
+                    <div class="vision-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="vision-title">Technology</h3>
+                    <p class="vision-description">
+                        Leveraging cutting-edge technology to solve complex challenges and create value
+                    </p>
+                </div>
+
+                <div class="vision-card" data-aos="flip-left" data-aos-delay="400">
+                    <div class="vision-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3 class="vision-title">Global Vision</h3>
+                    <p class="vision-description">
+                        Expanding horizons and creating worldwide impact through strategic innovation
+                    </p>
+                </div>
+            </div>
+
+            <div class="vision-statement" data-aos="fade-up" data-aos-delay="600">
+                <div class="statement-container">
+                    <h3 class="statement-title">Our Vision Statement</h3>
+                    <p class="statement-text">
+                        "To be the global leader in technological innovation, creating solutions that 
+                        transform industries, empower communities, and shape a better future for humanity 
+                        through the combined power of artificial intelligence, strategic leadership, 
+                        and unwavering commitment to excellence."
+                    </p>
+                    <div class="statement-signature">
+                        <span>— AJ Future Industries Leadership Team</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <span class="title-glow">Connect With Us</span>
+            </h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Ready to be part of the future? Let's innovate together.
+            </p>
+
+            <div class="contact-content">
+                <div class="contact-form-container" data-aos="fade-right" data-aos-delay="300">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" required>
+                            <label for="name">Your Name</label>
+                            <span class="form-bar"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" required>
+                            <label for="email">Email Address</label>
+                            <span class="form-bar"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="text" id="subject" name="subject" required>
+                            <label for="subject">Subject</label>
+                            <span class="form-bar"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                            <label for="message">Your Message</label>
+                            <span class="form-bar"></span>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="contact-info" data-aos="fade-left" data-aos-delay="500">
+                    <div class="info-card">
+                        <h3>Get In Touch</h3>
+                        <p>Ready to transform your ideas into reality? Connect with our leadership team.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>contact@ajfutureindustries.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span>+1 (555) 123-4567</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Silicon Valley, CA, USA</span>
+                            </div>
+                        </div>
+
+                        <div class="social-links">
+                            <a href="#" class="social-link instagram" title="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link linkedin" title="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-link youtube" title="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="#" class="social-link reddit" title="Reddit">
+                                <i class="fab fa-reddit-alien"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="footer-logo-text">AJ Future Industries</span>
+                </div>
+                <div class="footer-text">
+                    <p>&copy; 2025 AJ Future Industries. All Rights Reserved.</p>
+                    <p>Designed by <span class="highlight">CEO Arijit Mahata</span></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // AJ Future Industries - Global Branch Management Portal JavaScript
+        
+        // Initialize AOS (Animate On Scroll)
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 1000,
+                easing: 'ease-in-out',
+                once: true,
+                mirror: false
+            });
+        });
+
+        // Navigation functionality
+        class Navigation {
+            constructor() {
+                this.navbar = document.getElementById('navbar');
+                this.hamburger = document.getElementById('hamburger');
+                this.navMenu = document.getElementById('nav-menu');
+                this.navLinks = document.querySelectorAll('.nav-link');
+                this.init();
+            }
+            
+            init() {
+                this.setupScrollEffect();
+                this.setupMobileMenu();
+                this.setupSmoothScroll();
+            }
+            
+            setupScrollEffect() {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 100) {
+                        this.navbar.style.background = 'rgba(0, 17, 34, 0.98)';
+                        this.navbar.style.boxShadow = '0 2px 20px rgba(0, 212, 255, 0.1)';
+                    } else {
+                        this.navbar.style.background = 'rgba(0, 17, 34, 0.95)';
+                        this.navbar.style.boxShadow = 'none';
+                    }
+                });
+            }
+            
+            setupMobileMenu() {
+                this.hamburger.addEventListener('click', () => {
+                    this.navMenu.classList.toggle('active');
+                    this.hamburger.classList.toggle('active');
+                });
+                
+                this.navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        this.navMenu.classList.remove('active');
+                        this.hamburger.classList.remove('active');
+                    });
+                });
+            }
+            
+            setupSmoothScroll() {
+                this.navLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const targetId = link.getAttribute('href');
+                        const targetSection = document.querySelector(targetId);
+                        
+                        if (targetSection) {
+                            const offsetTop = targetSection.offsetTop - 80;
+                            window.scrollTo({
+                                top: offsetTop,
+                                behavior: 'smooth'
+                            });
+                        }
+                    });
+                });
+            }
+        }
+
+        // Hero Canvas Animation
+        class HeroCanvas {
+            constructor() {
+                this.canvas = document.getElementById('hero-canvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.particles = [];
+                this.mousePos = { x: 0, y: 0 };
+                this.init();
+            }
+            
+            init() {
+                this.setupCanvas();
+                this.createParticles();
+                this.setupMouseTracking();
+                this.animate();
+                this.handleResize();
+            }
+            
+            setupCanvas() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+            
+            createParticles() {
+                const particleCount = 100;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    this.particles.push({
+                        x: Math.random() * this.canvas.width,
+                        y: Math.random() * this.canvas.height,
+                        vx: (Math.random() - 0.5) * 0.5,
+                        vy: (Math.random() - 0.5) * 0.5,
+                        size: Math.random() * 2 + 1,
+                        opacity: Math.random() * 0.5 + 0.2,
+                        color: `hsl(${190 + Math.random() * 20}, 100%, 70%)`
+                    });
+                }
+            }
+            
+            setupMouseTracking() {
+                this.canvas.addEventListener('mousemove', (e) => {
+                    this.mousePos.x = e.clientX;
+                    this.mousePos.y = e.clientY;
+                });
+            }
+            
+            updateParticles() {
+                this.particles.forEach(particle => {
+                    particle.x += particle.vx;
+                    particle.y += particle.vy;
+                    
+                    const dx = this.mousePos.x - particle.x;
+                    const dy = this.mousePos.y - particle.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 100) {
+                        const force = (100 - distance) / 100;
+                        particle.vx += dx * force * 0.001;
+                        particle.vy += dy * force * 0.001;
+                    }
+                    
+                    if (particle.x < 0 || particle.x > this.canvas.width) particle.vx *= -1;
+                    if (particle.y < 0 || particle.y > this.canvas.height) particle.vy *= -1;
+                    
+                    particle.x = Math.max(0, Math.min(this.canvas.width, particle.x));
+                    particle.y = Math.max(0, Math.min(this.canvas.height, particle.y));
+                });
+            }
+            
+            drawParticles() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                this.particles.forEach((particle, i) => {
+                    this.particles.slice(i + 1).forEach(otherParticle => {
+                        const dx = particle.x - otherParticle.x;
+                        const dy = particle.y - otherParticle.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 100) {
+                            this.ctx.beginPath();
+                            this.ctx.strokeStyle = `rgba(0, 212, 255, ${0.1 * (1 - distance / 100)})`;
+                            this.ctx.lineWidth = 1;
+                            this.ctx.moveTo(particle.x, particle.y);
+                            this.ctx.lineTo(otherParticle.x, otherParticle.y);
+                            this.ctx.stroke();
+                        }
+                    });
+                });
+                
+                this.particles.forEach(particle => {
+                    this.ctx.beginPath();
+                    this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                    this.ctx.fillStyle = particle.color;
+                    this.ctx.globalAlpha = particle.opacity;
+                    this.ctx.fill();
+                    this.ctx.globalAlpha = 1;
+                });
+            }
+            
+            animate() {
+                this.updateParticles();
+                this.drawParticles();
+                requestAnimationFrame(() => this.animate());
+            }
+            
+            handleResize() {
+                window.addEventListener('resize', () => {
+                    this.canvas.width = window.innerWidth;
+                    this.canvas.height = window.innerHeight;
+                });
+            }
+        }
+
+        // Typing Animation for Quote
+        class TypingAnimation {
+            constructor(element, text, speed = 50) {
+                this.element = element;
+                this.text = text;
+                this.speed = speed;
+                this.index = 0;
+                this.init();
+            }
+            
+            init() {
+                this.element.textContent = '';
+                this.type();
+            }
+            
+            type() {
+                if (this.index < this.text.length) {
+                    this.element.textContent += this.text.charAt(this.index);
+                    this.index++;
+                    setTimeout(() => this.type(), this.speed);
+                }
+            }
+        }
+
+        // Progress Bar Animation
+        class ProgressBars {
+            constructor() {
+                this.progressBars = document.querySelectorAll('.progress-fill');
+                this.init();
+            }
+            
+            init() {
+                this.setupIntersectionObserver();
+            }
+            
+            setupIntersectionObserver() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const progressBar = entry.target;
+                            const progress = progressBar.getAttribute('data-progress');
+                            
+                            setTimeout(() => {
+                                progressBar.style.width = progress + '%';
+                            }, 500);
+                            
+                            observer.unobserve(progressBar);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                this.progressBars.forEach(bar => {
+                    observer.observe(bar);
+                });
+            }
+        }
+
+        // Contact Form Handler
+        class ContactForm {
+            constructor() {
+                this.form = document.getElementById('contactForm');
+                this.init();
+            }
+            
+            init() {
+                if (this.form) {
+                    this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+                }
+            }
+            
+            handleSubmit(e) {
+                e.preventDefault();
+                
+                const submitBtn = this.form.querySelector('.submit-btn');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    this.showNotification('Message sent successfully!', 'success');
+                    this.form.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
+            }
+            
+            showNotification(message, type) {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: ${type === 'success' ? '#00d4ff' : '#ff4444'};
+                    color: white;
+                    padding: 1rem 2rem;
+                    border-radius: 10px;
+                    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+                    z-index: 10000;
+                    animation: slideIn 0.3s ease-out;
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease-out';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+        }
+
+        // Scroll to Section Function
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const offsetTop = section.offsetTop - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Branch Card Hover Effects
+        class BranchCards {
+            constructor() {
+                this.cards = document.querySelectorAll('.branch-card');
+                this.init();
+            }
+            
+            init() {
+                this.cards.forEach(card => {
+                    card.addEventListener('mouseenter', () => this.handleHover(card));
+                    card.addEventListener('mouseleave', () => this.handleLeave(card));
+                });
+            }
+            
+            handleHover(card) {
+                const icon = card.querySelector('.branch-icon');
+                if (icon) {
+                    icon.style.transform = 'scale(1.1) rotate(10deg)';
+                    icon.style.boxShadow = '0 0 30px rgba(0, 255, 255, 0.5)';
+                }
+            }
+            
+            handleLeave(card) {
+                const icon = card.querySelector('.branch-icon');
+                if (icon) {
+                    icon.style.transform = 'scale(1) rotate(0deg)';
+                    icon.style.boxShadow = '0 0 20px rgba(0, 212, 255, 0.3)';
+                }
+            }
+        }
+
+        // Vision Cards 3D Effect
+        class VisionCards {
+            constructor() {
+                this.cards = document.querySelectorAll('.vision-card');
+                this.init();
+            }
+            
+            init() {
+                this.cards.forEach(card => {
+                    card.addEventListener('mousemove', (e) => this.handleMouseMove(e, card));
+                    card.addEventListener('mouseleave', () => this.handleMouseLeave(card));
+                });
+            }
+            
+            handleMouseMove(e, card) {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px)`;
+            }
+            
+            handleMouseLeave(card) {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+            }
+        }
+
+        // Initialize all components when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            new Navigation();
+            new HeroCanvas();
+            new ProgressBars();
+            new ContactForm();
+            new BranchCards();
+            new VisionCards();
+            
+            // Initialize typing animation for quote
+            const quoteElement = document.getElementById('typing-quote');
+            if (quoteElement) {
+                const quoteText = quoteElement.textContent;
+                setTimeout(() => {
+                    new TypingAnimation(quoteElement, quoteText, 30);
+                }, 2000);
+            }
+            
+            // Add loading animation
+            const body = document.body;
+            body.style.opacity = '0';
+            body.style.transition = 'opacity 0.5s ease-in-out';
+            
+            setTimeout(() => {
+                body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Add CSS animations dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+            
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
